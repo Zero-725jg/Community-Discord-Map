@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clickable US Map – Discord Directory</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    svg path {
+      fill: #ccc;
+      stroke: #333;
+      cursor: pointer;
+      transition: fill 0.2s;
+    }
+    svg path:hover {
+      fill: #7289da;
+    }
+    .fallback-links {
+      margin-top: 30px;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .fallback-links ul {
+      columns: 2;
+      -webkit-columns: 2;
+      -moz-columns: 2;
+      padding: 0;
+      list-style-type: none;
+    }
+    .fallback-links li {
+      margin: 5px 0;
+    }
+    .fallback-links a {
+      text-decoration: none;
+      color: #0066cc;
+    }
+    .fallback-links a:hover {
+      text-decoration: underline;
+      color: #7289da;
+    }
+  </style>
+</head>
+<body>
+  <h1>Find Your State's Discord Server</h1>
+
+  <!-- Placeholder for SVG map (same as before) -->
+  <svg id="us-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 959 593" width="1000">
+    <!-- SVG paths for each state go here -->
+  </svg>
+
+  <script>
+    const linksByState = {
+      "Alabama": "https://discord.gg/PBU7rHBa4S",
+      "Alaska": "https://discord.gg/gP8VgeMHCp",
+      "Arizona": "https://discord.gg/ADdEg4wY63",
+      "Arkansas": "https://discord.gg/5ZYw9ExT2N",
+      "California": "https://discord.gg/wdsaXjNCeJ",
+      "Colorado": "https://discord.gg/NrseWxC9mv",
+      "Connecticut": "https://discord.gg/Z5Y5tum5Rr",
+      "Delaware": "https://discord.gg/fWE2Jx74sq",
+      "Florida": "https://discord.gg/2xnvvJwqBb",
+      "Georgia": "https://discord.gg/DNVqX5GQtG",
+      "Hawaii": "https://discord.gg/hg26GdkMt5",
+      "Idaho": "https://discord.gg/H9wzsbUtDY",
+      "Illinois": "https://discord.gg/YQ7FrT3Xzs",
+      "Indiana": "https://discord.gg/vRzWaKPMVA",
+      "Iowa": "https://discord.gg/eufB7jUkMD",
+      "Kansas": "https://discord.gg/qP9U8JvXsr",
+      "Kentucky": "https://discord.gg/DbKECCvQFQ",
+      "Louisiana": "https://discord.gg/kqRYM9rzxX",
+      "Maine": "https://discord.gg/MSA3ApUf3W",
+      "Maryland": "https://discord.gg/yGgqqeKQ5k",
+      "Massachusetts": "https://discord.gg/Dkpfpx5YX9",
+      "Michigan": "https://discord.gg/5th33UaEZZ",
+      "Minnesota": "https://discord.gg/XBvuSVk3v3",
+      "Mississippi": "https://discord.gg/NbnMwGjGn2",
+      "Missouri": "https://discord.gg/rCsj85zCGG",
+      "Montana": "https://discord.gg/TxEH5zpeHw",
+      "Nebraska": "https://discord.gg/KNYp4RXeWk",
+      "Nevada": "https://discord.gg/khzF9DSZzF",
+      "New Hampshire": "https://discord.gg/JxKmWp5heZ",
+      "New Jersey": "https://discord.gg/mFwNKJzfu2",
+      "New Mexico": "https://discord.gg/MuhHYKmWe9",
+      "New York": "https://discord.gg/QmCbECEZBk",
+      "North Carolina": "https://discord.gg/q9s8dJkJgZ",
+      "North Dakota": "https://discord.gg/ZvQfw82T4N",
+      "Ohio": "https://discord.gg/p4CtnrjcPt",
+      "Oklahoma": "https://discord.gg/Dayf3XHnH9",
+      "Oregon": "https://discord.gg/ZZCAbJKjbt",
+      "Pennsylvania": "https://discord.gg/dQuNwamPEY",
+      "Rhode Island": "https://discord.gg/WADkHsR339",
+      "South Carolina": "https://discord.gg/4tTEUEMcgz",
+      "South Dakota": "https://discord.gg/Tnraeung5M",
+      "Tennessee": "https://discord.gg/65RFYyky3H",
+      "Texas": "https://discord.gg/MRseDghgCV",
+      "Utah": "https://discord.gg/6EBPq8mHu7",
+      "Vermont": "https://discord.gg/NYmSQZaUrU",
+      "Virginia": "https://discord.gg/t5JREGupCt",
+      "Washington": "https://discord.gg/Uznm727Dv8",
+      "West Virginia": "https://discord.gg/tzmkAbc24c",
+      "Wisconsin": "https://discord.gg/Rev935tdA3",
+      "Wyoming": "https://discord.gg/scJrbT5WXp"
+    };
+
+    // Example interaction for clickable SVG states:
+    document.querySelectorAll("#us-map path").forEach(path => {
+      path.addEventListener("click", () => {
+        const state = path.getAttribute("title");
+        if (linksByState[state]) {
+          window.open(linksByState[state], "_blank");
+        }
+      });
+    });
+  </script>
+
+  <div class="fallback-links">
+    <h2>Or Pick From the List:</h2>
+    <ul>
+      ${Object.entries({
+        "Alabama": "https://discord.gg/PBU7rHBa4S",
+        "Alaska": "https://discord.gg/gP8VgeMHCp",
+        "Arizona": "https://discord.gg/ADdEg4wY63",
+        "Arkansas": "https://discord.gg/5ZYw9ExT2N",
+        "California": "https://discord.gg/wdsaXjNCeJ",
+        "Colorado": "https://discord.gg/NrseWxC9mv",
+        "Connecticut": "https://discord.gg/Z5Y5tum5Rr",
+        "Delaware": "https://discord.gg/fWE2Jx74sq",
+        "Florida": "https://discord.gg/2xnvvJwqBb",
+        "Georgia": "https://discord.gg/DNVqX5GQtG",
+        "Hawaii": "https://discord.gg/hg26GdkMt5",
+        "Idaho": "https://discord.gg/H9wzsbUtDY",
+        "Illinois": "https://discord.gg/YQ7FrT3Xzs",
+        "Indiana": "https://discord.gg/vRzWaKPMVA",
+        "Iowa": "https://discord.gg/eufB7jUkMD",
+        "Kansas": "https://discord.gg/qP9U8JvXsr",
+        "Kentucky": "https://discord.gg/DbKECCvQFQ",
+        "Louisiana": "https://discord.gg/kqRYM9rzxX",
+        "Maine": "https://discord.gg/MSA3ApUf3W",
+        "Maryland": "https://discord.gg/yGgqqeKQ5k",
+        "Massachusetts": "https://discord.gg/Dkpfpx5YX9",
+        "Michigan": "https://discord.gg/5th33UaEZZ",
+        "Minnesota": "https://discord.gg/XBvuSVk3v3",
+        "Mississippi": "https://discord.gg/NbnMwGjGn2",
+        "Missouri": "https://discord.gg/rCsj85zCGG",
+        "Montana": "https://discord.gg/TxEH5zpeHw",
+        "Nebraska": "https://discord.gg/KNYp4RXeWk",
+        "Nevada": "https://discord.gg/khzF9DSZzF",
+        "New Hampshire": "https://discord.gg/JxKmWp5heZ",
+        "New Jersey": "https://discord.gg/mFwNKJzfu2",
+        "New Mexico": "https://discord.gg/MuhHYKmWe9",
+        "New York": "https://discord.gg/QmCbECEZBk",
+        "North Carolina": "https://discord.gg/q9s8dJkJgZ",
+        "North Dakota": "https://discord.gg/ZvQfw82T4N",
+        "Ohio": "https://discord.gg/p4CtnrjcPt",
+        "Oklahoma": "https://discord.gg/Dayf3XHnH9",
+        "Oregon": "https://discord.gg/ZZCAbJKjbt",
+        "Pennsylvania": "https://discord.gg/dQuNwamPEY",
+        "Rhode Island": "https://discord.gg/WADkHsR339",
+        "South Carolina": "https://discord.gg/4tTEUEMcgz",
+        "South Dakota": "https://discord.gg/Tnraeung5M",
+        "Tennessee": "https://discord.gg/65RFYyky3H",
+        "Texas": "https://discord.gg/MRseDghgCV",
+        "Utah": "https://discord.gg/6EBPq8mHu7",
+        "Vermont": "https://discord.gg/NYmSQZaUrU",
+        "Virginia": "https://discord.gg/t5JREGupCt",
+        "Washington": "https://discord.gg/Uznm727Dv8",
+        "West Virginia": "https://discord.gg/tzmkAbc24c",
+        "Wisconsin": "https://discord.gg/Rev935tdA3",
+        "Wyoming": "https://discord.gg/scJrbT5WXp"
+      }).map(([state, link]) => `<li><a href="${link}" target="_blank">${state}</a></li>`).join("\n")}
+    </ul>
+  </div>
+</body>
+</html>
